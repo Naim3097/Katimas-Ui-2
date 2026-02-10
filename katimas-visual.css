@@ -343,6 +343,7 @@ body {
     .hero-visual {
         position: relative !important; /* Disable sticky stack */
         height: 100vh !important; /* Full Screen */
+        min-height: 600px; /* Safety min height */
         padding: 0 !important; /* Full bleed */
         display: block;
         background: black;
@@ -362,8 +363,8 @@ body {
     .hero-img {
         width: 100%; height: 100%;
         object-fit: cover;
-        /* "Move background photo all the way to the left (Wanna captuire on right side)" */
-        object-position: 80% center; 
+        /* User Requirement: "Capture right side of visual" -> Pan to Right */
+        object-position: 85% center; 
     }
 
     .hero-content {
@@ -373,44 +374,41 @@ body {
         width: 100%;
         height: auto;
         padding: 2rem;
-        padding-bottom: 8rem; /* Lift text to clear bottom UI if any */
-        background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.6) 60%, transparent);
+        /* Clean gradient for text readability */
+        background: linear-gradient(to top, rgba(10,17,40,0.95) 0%, rgba(10,17,40,0.6) 50%, transparent 100%);
         z-index: 20;
         display: flex;
         flex-direction: column;
         justify-content: flex-end;
-    }
-    
-    .hero-text-group {
-        padding: 0;
-    }
-    
-    /* Ensure visibility */
-    .hero-lines h1, .hero-sub p {
-        transform: none !important; 
-        opacity: 1 !important;
-        visibility: visible !important;
+        align-items: flex-start; /* Align text left */
     }
     
     .hero-lines h1 {
-        font-size: 2.5rem; 
+        font-size: 2.2rem; 
         line-height: 1.1;
-        margin-bottom: 1rem;
+        margin-bottom: 0.8rem;
         color: white;
-        text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        text-align: left;
     }
     
     .hero-sub p {
         font-size: 1rem;
-        color: rgba(255,255,255,0.9);
+        color: rgba(255,255,255,0.85);
         margin-top: 0;
-        max-width: 100%;
+        max-width: 90%;
+        text-align: left;
+        line-height: 1.5;
     }
     
     .hero-actions-container {
         margin-top: 1.5rem;
         opacity: 1 !important;
         transform: none !important;
+        width: 100%;
+    }
+    .hero-btn {
+        width: 100%; /* Full width button for better mobile touch target */
+        text-align: center;
     }
 
 
@@ -419,61 +417,53 @@ body {
         flex-direction: column;
         margin-top: 0;
         border-radius: 0;
-        padding-top: 4rem;
-        padding-bottom: 4rem;
+        padding: 4rem 0; /* Vertical spacing */
         background: #fff;
     }
-    
+
     .service-menu {
-        padding: 0;
-        border: none;
-        width: 100%;
-    }
-    .menu-sticky-wrapper {
         padding: 0 1.5rem;
     }
     
     .mission-text {
-        font-size: 1.4rem;
-        line-height: 1.3;
-        margin-bottom: 3rem;
+        font-size: 1.25rem;
         color: var(--primary-blue);
+        margin-bottom: 2rem;
     }
 
     .service-list {
         display: flex;
         flex-direction: column; 
         gap: 0;
+        border-top: 1px solid rgba(0,0,0,0.1);
     }
     
     .service-link {
-        font-size: 1.5rem;
-        padding: 1.5rem 1.5rem;
+        font-size: 1.2rem;
+        padding: 1.2rem 0;
         border-bottom: 1px solid rgba(0,0,0,0.1);
-        color: #000;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+        color: #0A1128;
     }
     
     /* Accordion Active State */
     .service-link.active {
         color: var(--primary-blue);
-        background: var(--surface-light);
+        font-weight: 700;
+        border-bottom: none; /* Merge with content */
     }
     
     /* The Content Block moved via JS */
     .service-block-mobile {
-        padding: 0 1.5rem 3rem 1.5rem;
-        background: var(--surface-light);
+        padding: 0 0 2rem 0;
+        background: #fff;
         border-bottom: 1px solid rgba(0,0,0,0.1);
     }
     .service-block-mobile .service-visual {
         width: 100%;
-        height: 200px;
-        margin-top: 1rem;
+        height: 220px;
+        margin-top: 0.5rem;
         margin-bottom: 1.5rem;
-        border-radius: 8px;
+        border-radius: 4px;
         overflow: hidden;
     }
     .service-block-mobile img {
@@ -483,14 +473,15 @@ body {
         font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--primary-blue);
     }
     .service-block-mobile p {
-        font-size: 1rem; line-height: 1.5; color: #444;
+        font-size: 0.95rem; line-height: 1.6; color: #555;
     }
     
 
     /* 4. CSR TRACK -> VERTICAL FEED NO GAPS */
     .csr-wrapper {
-        background: #fff;
+        background: #0A1128; /* Dark Navy Background for seamless look */
         padding: 4rem 0 0 0;
+        margin-bottom: -1px; /* Anti-aliasing fix */
     }
     
     .horizontal-container {
@@ -504,43 +495,113 @@ body {
     
     /* Intro "Shaping Impact" */
     .intro-slide {
-        padding: 0 1.5rem 4rem 1.5rem;
+        padding: 0 1.5rem 3rem 1.5rem;
+        border: none;
     }
-    .intro-slide h3 { font-size: 3.5rem; color: var(--primary-blue); line-height: 1; margin-bottom: 1.5rem; }
+    .track-status-inline {
+        color: var(--secondary-yellow);
+        font-size: 0.8rem; letter-spacing: 0.05em; margin-bottom: 0.5rem; display: block;
+    }
+    .intro-slide h3 { 
+        font-size: 3rem; 
+        color: white; 
+        line-height: 1; 
+        margin-bottom: 1rem; 
+    }
+    .intro-slide p {
+        color: rgba(255,255,255,0.7);
+    }
     
     .csr-slide {
         width: 100% !important;
         height: auto !important;
         border-bottom: none !important;
-        padding: 0 1.5rem;
-        margin-bottom: 4rem; /* Spacing between years */
+        padding: 0;
+        margin-bottom: 0; /* Seamless vertical stack */
+        position: relative;
     }
     
     .image-slide img {
-        height: 350px; /* Taller visual */
+        height: 400px;
+        width: 100%; 
+        object-fit: cover;
         border-radius: 0; 
-        width: 100vw; /* Full bleed images? User said "without any gaps visual" maybe full width */
-        margin-left: -1.5rem; /* Break out of container */
-        margin-bottom: 1rem;
+        margin: 0;
+        display: block;
+        filter: brightness(0.8); /* Darken slightly for text overlay */
     }
     
+    /* Text Overlay Style */
     .slide-caption {
-        padding-top: 0.5rem;
+        position: absolute;
+        bottom: 0; left: 0; width: 100%;
+        padding: 2rem 1.5rem;
+        background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+        z-index: 10;
+        color: white;
     }
-    .slide-caption h4 { font-size: 1.3rem; }
+    .slide-caption span {
+        color: var(--secondary-yellow);
+        font-size: 0.8rem; margin-bottom: 0.3rem; display: block;
+    }
+    .slide-caption h4 {
+        font-size: 1.5rem;
+        color: white;
+    }
+
+    /* Outro Link */
+    .outro-slide {
+        padding: 4rem 1.5rem;
+        text-align: center;
+        background: #0F1A3A; /* Slightly lighter navy */
+    }
+    .big-link {
+        font-size: 1.5rem;
+        color: white;
+    }
+
 
     /* 5. CAREERS (PROPORTIONATE) */
     .careers-visual {
-        padding: 4rem 1.5rem;
-        background: #F7F7F0; /* Light bg */
+        padding: 0; /* Full bleed image */
+        position: relative;
+        height: 500px;
+        background: #000;
     }
-    .careers-content h2 {
-        font-size: 2rem; /* Reduced from 2.5/big */
-        line-height: 1.2;
-        margin-bottom: 1.5rem;
-    }
+    
     .careers-bg {
-        height: 250px; /* Slightly smaller height */
+        width: 100%;
+        height: 100%;
+        position: absolute; top:0; left:0;
+        border-radius: 0; margin: 0;
+    }
+    .careers-bg img { opacity: 0.7; }
+
+    .careers-content {
+        position: absolute;
+        bottom: 0; left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: flex-start;
+        padding: 2rem 1.5rem 4rem 1.5rem;
+        z-index: 10;
+    }
+    
+    .careers-content h2 {
+        font-size: 2.2rem;
+        color: white;
+        margin-bottom: 2rem;
+        line-height: 1.1;
+    }
+    
+    .cta-wrapper {
+        width: 100%;
+    }
+    .cta-wrapper a {
+        display: block; width: 100%; text-align: center;
     }
 
 
@@ -552,17 +613,18 @@ body {
         color: white;
         margin-top: 0;
         padding-top: 4rem;
+        border-top: none;
     }
     
-    .footer-bg { display: none; } /* Remove any pattern/overlay */
+    .footer-bg { display: none; } 
     
     .content {
         margin-bottom: 0 !important; 
-        background: white; 
+        background: #0A1128; /* Match footer to prevent white lines */
         padding-bottom: 0;
     }
     
-    .spacer-footer { display: none; } /* Kill spacer */
+    .spacer-footer { display: none; } 
 
     /* Ensure no white gaps between sections */
     main.content > section {
