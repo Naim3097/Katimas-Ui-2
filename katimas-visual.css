@@ -298,6 +298,175 @@ body {
 }
 .service-link:last-child { border-bottom: 1px solid rgba(0,0,0,0.1); }
 
+
+/* --- MOBILE RESPONSIVE SYSTEM (MAX 768px) --- */
+/* Strict overrides to ensure seamless vertical flow without touching JS */
+@media only screen and (max-width: 768px) {
+    
+    /* 1. HEADER & INTERFACE */
+    .main-header {
+        padding: 1rem 1.5rem;
+    }
+    .header-center {
+        display: none; /* Simplify: Hide huge nav links */
+    }
+    .logo-img { height: 36px; }
+    .header-btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+    }
+
+    /* 2. HERO: DISABLE STICKY & COMPLEX LAYOUT */
+    .hero-visual {
+        position: relative !important; /* Disable sticky stack */
+        height: auto !important;
+        padding: 1rem 1rem 4rem 1rem;
+        display: block;
+    }
+    
+    .hero-round-container {
+        height: 60vh; /* Reduced height */
+        border-radius: 20px;
+        width: 100%;
+        margin-bottom: 2rem;
+    }
+
+    .hero-content {
+        position: relative;
+        height: auto;
+        padding: 0;
+        margin-top: 2rem;
+    }
+    
+    .hero-text-group {
+        padding: 0 1rem;
+    }
+    
+    .hero-lines h1 {
+        font-size: 2.5rem;
+        line-height: 1.1;
+        transform: none !important; /* Ensure visible if JS hasn't fired */
+    }
+    
+    .hero-sub p {
+        font-size: 1rem;
+        transform: none !important;
+    }
+    
+    .hero-actions-container {
+        opacity: 1 !important;
+        transform: none !important;
+        margin-top: 2rem;
+    }
+
+    /* 3. PINNED SECTION -> STACKED */
+    .pinned-services-section {
+        flex-direction: column;
+        margin-top: 0;
+        border-radius: 0;
+        padding-top: 2rem;
+    }
+    
+    .service-menu {
+        width: 100%;
+        height: auto !important;
+        position: relative !important;
+        top: auto !important;
+        padding: 2rem 1.5rem;
+        border-right: none;
+        border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+    
+    .mission-text {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+    }
+    
+    .service-content-column {
+        width: 100%;
+    }
+    
+    .service-block {
+        height: auto;
+        padding: 3rem 1.5rem;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .service-visual {
+        height: 250px;
+        margin-bottom: 1.5rem;
+    }
+    .service-visual img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+    }
+    
+    .service-info h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    /* 4. CSR TRACK -> VERTICAL FEED */
+    .csr-wrapper {
+        background: #000; /* Ensure bg is solid */
+    }
+    
+    /* Force Vertical Layout & Override GSAP Horizontal logic */
+    .horizontal-container {
+        width: 100% !important;
+        display: flex;
+        flex-direction: column;
+        transform: none !important; /* Override GSAP translation */
+        height: auto !important;
+    }
+    
+    .csr-slide {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 50vh;
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+        padding: 4rem 1.5rem;
+    }
+    
+    .csr-visual-track {
+        clip-path: none !important; /* Disable circular reveal */
+        background-color: #000;
+        height: auto !important;
+    }
+
+    /* 5. FOOTER */
+    .visual-footer {
+        position: relative;
+        z-index: 20;
+    }
+    .footer-inner {
+        padding: 3rem 1.5rem;
+    }
+    .footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+    .footer-top h2 {
+        font-size: 2.5rem;
+    }
+    
+    .footer-cols {
+        display: grid;
+        grid-template-columns: 1fr; /* Single column */
+        gap: 3rem;
+    }
+    
+    /* FORCE CONTENT VISIBILITY */
+    .content {
+        margin-bottom: 0 !important; /* Remove huge footer reveal gap */
+        box-shadow: none;
+    }
+}
+
 .service-link.active, .service-link:hover {
     color: var(--primary-blue);
     padding-left: 1rem;
