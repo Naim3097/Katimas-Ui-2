@@ -319,52 +319,64 @@ body {
     /* 2. HERO: DISABLE STICKY & COMPLEX LAYOUT */
     .hero-visual {
         position: relative !important; /* Disable sticky stack */
-        height: auto !important;
-        padding: 1rem 1rem 4rem 1rem;
+        height: 100vh !important; /* Full Screen */
+        padding: 0 !important; /* Full bleed */
         display: block;
     }
     
     .hero-round-container {
-        height: 60vh; /* Reduced height */
-        border-radius: 20px;
+        height: 100%; /* Fill viewport */
+        border-radius: 0 !important; /* No Round Edges */
         width: 100%;
-        margin-bottom: 2rem;
+        margin-bottom: 0;
+    }
+
+    .hero-bg-wrapper {
+        height: 100%;
+    }
+    .hero-img {
+        object-fit: cover;
+        object-position: center;
     }
 
     .hero-content {
-        position: relative;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
         height: auto;
-        padding: 0;
-        margin-top: 2rem;
+        padding: 2rem;
+        background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); /* Readability */
+        padding-bottom: 6rem; /* Lift text slightly */
     }
     
     .hero-text-group {
-        padding: 0 1rem;
+        padding: 0;
     }
     
     .hero-lines h1 {
-        font-size: 2.5rem;
-        line-height: 1.1;
-        transform: none !important; /* Ensure visible if JS hasn't fired */
+        font-size: 2.2rem; /* Proportionate size */
+        margin-bottom: 0.5rem;
     }
     
     .hero-sub p {
         font-size: 1rem;
-        transform: none !important;
+        opacity: 0.9;
+        margin-top: 1rem;
+        max-width: 100%;
     }
     
     .hero-actions-container {
-        opacity: 1 !important;
-        transform: none !important;
         margin-top: 2rem;
     }
 
-    /* 3. PINNED SECTION -> STACKED */
+    /* 3. PINNED SECTION -> TABBABLE LIST */
     .pinned-services-section {
         flex-direction: column;
         margin-top: 0;
         border-radius: 0;
         padding-top: 2rem;
+        min-height: 80vh; /* Ensure space for content */
     }
     
     .service-menu {
@@ -372,44 +384,64 @@ body {
         height: auto !important;
         position: relative !important;
         top: auto !important;
-        padding: 2rem 1.5rem;
+        padding: 1.5rem;
         border-right: none;
         border-bottom: 1px solid rgba(0,0,0,0.1);
     }
     
     .mission-text {
-        font-size: 1.2rem;
-        margin-bottom: 2rem;
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Horizontal scrolling menu for tags if needed, or stacked list */
+    .service-list {
+        display: flex;
+        flex-direction: column; 
+        gap: 0;
+    }
+    
+    .service-link {
+        font-size: 1.1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .service-link.active {
+        color: var(--primary-blue);
+        font-weight: 600;
+        border-color: var(--primary-blue); /* Highlight active */
     }
     
     .service-content-column {
         width: 100%;
+        padding: 1.5rem;
+        min-height: 400px;
     }
     
     .service-block {
         height: auto;
-        padding: 3rem 1.5rem;
-        border-bottom: 1px solid rgba(0,0,0,0.05);
+        padding: 0;
+        border-bottom: none;
+        /* Display handled by JS (Tabs) */
     }
     
     .service-visual {
         height: 250px;
         margin-bottom: 1.5rem;
-    }
-    .service-visual img {
-        height: 100%;
-        width: 100%;
-        object-fit: cover;
+        border-radius: 12px;
+        overflow: hidden;
     }
     
     .service-info h3 {
-        font-size: 1.5rem;
-        margin-bottom: 0.5rem;
+        font-size: 1.4rem;
+        margin-bottom: 0.8rem;
     }
 
     /* 4. CSR TRACK -> VERTICAL FEED */
     .csr-wrapper {
-        background: #000; /* Ensure bg is solid */
+        background: #fff; /* Reset to white for vertical reading */
+        color: #000;
+        padding: 3rem 0;
     }
     
     /* Force Vertical Layout & Override GSAP Horizontal logic */
@@ -419,52 +451,111 @@ body {
         flex-direction: column;
         transform: none !important; /* Override GSAP translation */
         height: auto !important;
+        gap: 4rem; /* Vertical Spacing 2022 > 2024 */
     }
     
     .csr-slide {
         width: 100% !important;
         height: auto !important;
-        min-height: 50vh;
-        border-right: none;
-        border-bottom: 1px solid rgba(255,255,255,0.2);
-        padding: 4rem 1.5rem;
+        min-height: auto;
+        border: none !important;
+        padding: 0 1.5rem;
+    }
+
+    /* Fix font sizes */
+    .intro-slide h3 { font-size: 3rem; line-height: 1.1; margin-bottom: 1rem; }
+    .intro-slide p { font-size: 1.1rem; }
+    
+    .image-slide img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 1rem;
+    }
+    
+    .slide-caption span {
+        font-family: var(--font-mono);
+        font-size: 0.9rem;
+        color: #666;
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+    .slide-caption h4 {
+        font-size: 1.5rem;
+        font-weight: 500;
     }
     
     .csr-visual-track {
-        clip-path: none !important; /* Disable circular reveal */
-        background-color: #000;
+        clip-path: none !important; 
+        background-color: transparent !important;
         height: auto !important;
+        width: 100%;
     }
 
-    /* 5. FOOTER */
-    .visual-footer {
+
+    /* 5. CAREERS (SECTION 4) - PROPORTIONATE */
+    .careers-visual {
+        height: auto;
+        padding: 4rem 1.5rem;
+        background: var(--surface-light);
+    }
+    
+    .careers-bg {
+        width: 100%;
+        height: 300px;
         position: relative;
-        z-index: 20;
+        transform: none !important;
+        border-radius: 12px; /* Add radius back */
+        overflow: hidden;
+        margin-bottom: 2rem;
     }
-    .footer-inner {
-        padding: 3rem 1.5rem;
+    .careers-bg img {
+        width: 100%; height: 100%; object-fit: cover;
     }
-    .footer-top {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 2rem;
-        margin-bottom: 3rem;
+
+    .careers-content {
+        position: relative;
+        top: auto; left: auto;
+        transform: none;
+        width: 100%;
+        text-align: left;
+        padding: 0;
     }
-    .footer-top h2 {
+    
+    .careers-content h2 {
         font-size: 2.5rem;
+        color: var(--text-dark);
+        margin-bottom: 2rem;
+    }
+
+
+    /* 6. FOOTER - VISIBILITY FIX */
+    .visual-footer {
+        display: block !important;
+        position: relative !important; /* Must be in flow */
+        background: #0A1128; /* Force Dark Background */
+        color: white;
+        z-index: 50;
+        width: 100%;
     }
     
-    .footer-cols {
-        display: grid;
-        grid-template-columns: 1fr; /* Single column */
-        gap: 3rem;
-    }
-    
-    /* FORCE CONTENT VISIBILITY */
+    /* Ensure content doesn't cover footer */
     .content {
-        margin-bottom: 0 !important; /* Remove huge footer reveal gap */
-        box-shadow: none;
+        margin-bottom: 0 !important; 
+        background: white; /* Ensure content is opaque */
+        z-index: 20; 
+        position: relative;
     }
+
+    .footer-inner {
+        padding: 4rem 1.5rem;
+    }
+
+    /* Make sure text is visible on dark bg */
+    .footer-top h2 { color: white; }
+    .col h4 { color: rgba(255,255,255,0.6); }
+    .col a { color: white; }
 }
 
 .service-link.active, .service-link:hover {

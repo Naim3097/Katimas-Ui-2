@@ -215,9 +215,44 @@ document.addEventListener("DOMContentLoaded", () => {
         },
 
         // --- MOBILE/ALL SIZES ---
+        "(max-width: 768px)": function() {
+            
+            // A. SERVICES TAB SYSTEM (Simple Click-to-Show)
+            const links = document.querySelectorAll('.service-link');
+            const blocks = document.querySelectorAll('.service-block');
+            
+            // Initialize: Show first, hide rest
+            if(links.length > 0 && blocks.length > 0) {
+                gsap.set(blocks, { display: "none", opacity: 0 });
+                gsap.set(blocks[0], { display: "block", opacity: 1 });
+                links[0].classList.add('active'); 
+
+                links.forEach((link, i) => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        
+                        // Update Links
+                        links.forEach(l => l.classList.remove('active'));
+                        link.classList.add('active');
+                        
+                        // Swap Content
+                        blocks.forEach(b => {
+                            b.style.display = 'none';
+                            b.style.opacity = 0;
+                        });
+                        
+                        const target = blocks[i];
+                        if(target) {
+                            target.style.display = 'block';
+                            gsap.to(target, { opacity: 1, duration: 0.3 });
+                        }
+                    });
+                });
+            }
+        },
+
         "all": function() {
-            // General setup or lightweight animations if needed
-            // Currently keeping mobile purely static/CSS-driven for maximum performance and simplicity
+            // General setup
             gsap.to(".main-header", { opacity: 1, duration: 0.5 });
             gsap.set(".hero-actions-container", { opacity: 1, y: 0 }); // Ensure visible
         }
