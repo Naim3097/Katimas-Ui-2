@@ -89,22 +89,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
             // 2. Services -> CSR Circle Reveal
             // Now blocked by .csr-wrapper white bg, so we don't see the hero
-            gsap.fromTo(".csr-visual-track", 
+            /* REMOVED FROM CSR, RE-APPLIED TO STATS SECTION BELOW */
+            
+            // --- NEW TRANSITION: CIRCLE REVEAL FOR STATS SECTION ---
+            gsap.fromTo(".stats-section", 
             { 
                 clipPath: "circle(0% at 50% 50%)",
-                backgroundColor: "#000"
+                backgroundColor: "#000" // Optional: Start dark
             },
             {
                 clipPath: "circle(150% at 50% 50%)", 
                 scrollTrigger: {
-                    trigger: ".csr-wrapper", // Trigger on the wrapper
-                    start: "top center", // Start earlier
-                    end: "top top", // Finish when it hits top
+                    trigger: ".stats-section", // Trigger on the stats section
+                    start: "top center", // Start expanding when top hits center
+                    end: "top top", // Full circle when top hits top
                     scrub: 1, 
                 },
                 ease: "power2.inOut"
             });
-            
+
             // 3. CSR -> Careers "Expand" Transition (NEW)
             // Career Image starts small/rounded and expands to full screen
             gsap.to(".careers-bg", {
@@ -118,6 +121,35 @@ document.addEventListener("DOMContentLoaded", () => {
                 borderRadius: "0px",
                 ease: "power2.out"
             });
+
+            // --- 1B. WHO ARE WE REVEAL ---
+            const wordReveal = document.querySelectorAll(".word-reveal");
+            if(wordReveal.length > 0) {
+                 gsap.from(wordReveal, {
+                    scrollTrigger: {
+                        trigger: ".who-we-are-section",
+                        start: "top 75%",
+                    },
+                    y: 80, 
+                    opacity: 0, 
+                    duration: 1.5, 
+                    ease: "power4.out", 
+                    stagger: 0.15 
+                });
+            }
+
+            gsap.from(".section-desc", {
+                scrollTrigger: {
+                    trigger: ".who-we-are-section",
+                    start: "top 70%",
+                },
+                y: 30,
+                opacity: 0,
+                duration: 1,
+                delay: 0.5,
+                ease: "power3.out"
+            });
+
 
             // --- B. MISSION PILLARS (Pinned Service Menu) ---
             // Animate Header (Mission Text)
@@ -216,76 +248,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // --- MOBILE ONLY: 768px and down ---
         "(max-width: 768px)": function() {
-            
-            // 2. ACCORDION SYSTEM (Links click to toggle content BELOW them)
-            const links = document.querySelectorAll('.service-link');
-            const originalContainer = document.querySelector('.service-content-column');
-            
-            // Storage for reverting (optional, but matchMedia handles a lot)
-            const blockMap = new Map();
-
-            links.forEach((link, i) => {
-                const targetId = link.getAttribute('data-target');
-                const targetBlock = document.querySelector(targetId);
-                
-                if(targetBlock) {
-                    // Save original parent for cleanup if needed (though matchMedia usually requires manual cleanup for DOM)
-                    blockMap.set(targetId, targetBlock);
-                    
-                    // Move block inside header (accordion style) or after it
-                    // We'll insert AFTER the link
-                    link.parentNode.insertBefore(targetBlock, link.nextSibling);
-                    
-                    // Style it for accordion
-                    targetBlock.classList.add('service-block-mobile');
-                    gsap.set(targetBlock, { height: 0, overflow: 'hidden', paddingBottom: 0, opacity: 0, display: 'block' });
-                    
-                    // Click Event
-                    link.addEventListener('click', (e) => {
-                        e.preventDefault();
-                        
-                        // Check if active
-                        const isActive = link.classList.contains('active');
-                        
-                        // Close all others
-                        links.forEach(l => {
-                            l.classList.remove('active');
-                            const otherId = l.getAttribute('data-target');
-                            const otherBlock = document.querySelector(otherId);
-                            if(otherBlock) {
-                                gsap.to(otherBlock, { height: 0, paddingBottom: 0, opacity: 0, duration: 0.3 });
-                            }
-                        });
-
-
-                        if(!isActive) {
-                            link.classList.add('active');
-                            // Open this one
-                            gsap.to(targetBlock, { height: "auto", paddingBottom: "3rem", opacity: 1, duration: 0.4 });
-                        }
-                    });
-                }
-            });
-
-            // Cleanup function when resizing back to Desktop
-            return () => {
-                const links = document.querySelectorAll('.service-link');
-                links.forEach(link => {
-                    const id = link.getAttribute('data-target');
-                    const block = document.querySelector(id);
-                    if(block && originalContainer) {
-                        originalContainer.appendChild(block); // Move back to right column
-                        // Reset Inline Styles
-                        gsap.set(block, { clearProps: "all" });
-                        block.classList.remove('service-block-mobile');
-                    }
-                    link.classList.remove('active');
-                    // Clone/Replace to kill event listeners to prevent duplication? 
-                    // ScrollTrigger.matchMedia kills the context, but event listeners on elements might persist if not careful.
-                    // Ideally we should removeEventListener but using closure here is tricky. 
-                    // Simple hack: removing 'active' classes is enough visual reset.
-                });
-            };
+            // JS Mobile logic disabled for stability. 
+            // We are handling mobile layout purely via CSS for 1000% assurance.
         },
 
         "all": function() {
@@ -296,6 +260,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
     
+    // --- F. STATS COUNTER ANIMATION ---
+    const counters = document.querySelectorAll('.count-up');
+    counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        
+        // Create an object to tween
+        let obj = { val: 0 };
+        
+        gsap.to(obj, {
+            val: target,
+            duration: 2,
+            ease: "power2.out",
+            scrollTrigger: {
+                trigger: counter,
+                start: "top 85%", // Start when number comes into view
+                toggleActions: "play none none reverse" // Replay on scroll back up? Or just "play none none none" for once
+            },
+            onUpdate: function() {
+                counter.innerText = Math.round(obj.val);
+            }
+        });
+    });
+
     // Footer Parallax (Footer is fixed z-index -1, so we just need body margin)
     // Handled in CSS by .spacer-footer
 });
