@@ -1,24 +1,24 @@
 @font-face {
     font-family: 'Sohne';
-    src: url('../sohne-font/sohne-font-family/TestSohne-Buch-BF663d89cd32e6a.otf') format('opentype');
+    src: url('sohne-font/sohne-font-family/TestSohne-Buch-BF663d89cd32e6a.otf') format('opentype');
     font-weight: 400;
     font-style: normal;
 }
 @font-face {
     font-family: 'Sohne';
-    src: url('../sohne-font/sohne-font-family/TestSohne-Halbfett-BF663d89cd2d67b.otf') format('opentype');
+    src: url('sohne-font/sohne-font-family/TestSohne-Halbfett-BF663d89cd2d67b.otf') format('opentype');
     font-weight: 600;
     font-style: normal;
 }
 @font-face {
     font-family: 'Sohne';
-    src: url('../sohne-font/sohne-font-family/TestSohne-Dreiviertelfett-BF663d89ccc5f66.otf') format('opentype');
+    src: url('sohne-font/sohne-font-family/TestSohne-Dreiviertelfett-BF663d89ccc5f66.otf') format('opentype');
     font-weight: 700;
     font-style: normal;
 }
 @font-face {
     font-family: 'Sohne Mono';
-    src: url('../sohne-font/sohne-font-family/TestSohneMono-Buch-BF663d89cbcec64.otf') format('opentype');
+    src: url('sohne-font/sohne-font-family/TestSohneMono-Buch-BF663d89cbcec64.otf') format('opentype');
     font-weight: 400;
     font-style: normal;
 }
