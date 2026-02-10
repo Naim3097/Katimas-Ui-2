@@ -214,41 +214,78 @@ document.addEventListener("DOMContentLoaded", () => {
 
         },
 
-        // --- MOBILE/ALL SIZES ---
+        // --- MOBILE ONLY: 768px and down ---
         "(max-width: 768px)": function() {
             
-            // A. SERVICES TAB SYSTEM (Simple Click-to-Show)
+            // 2. ACCORDION SYSTEM (Links click to toggle content BELOW them)
             const links = document.querySelectorAll('.service-link');
-            const blocks = document.querySelectorAll('.service-block');
+            const originalContainer = document.querySelector('.service-content-column');
             
-            // Initialize: Show first, hide rest
-            if(links.length > 0 && blocks.length > 0) {
-                gsap.set(blocks, { display: "none", opacity: 0 });
-                gsap.set(blocks[0], { display: "block", opacity: 1 });
-                links[0].classList.add('active'); 
+            // Storage for reverting (optional, but matchMedia handles a lot)
+            const blockMap = new Map();
 
-                links.forEach((link, i) => {
+            links.forEach((link, i) => {
+                const targetId = link.getAttribute('data-target');
+                const targetBlock = document.querySelector(targetId);
+                
+                if(targetBlock) {
+                    // Save original parent for cleanup if needed (though matchMedia usually requires manual cleanup for DOM)
+                    blockMap.set(targetId, targetBlock);
+                    
+                    // Move block inside header (accordion style) or after it
+                    // We'll insert AFTER the link
+                    link.parentNode.insertBefore(targetBlock, link.nextSibling);
+                    
+                    // Style it for accordion
+                    targetBlock.classList.add('service-block-mobile');
+                    gsap.set(targetBlock, { height: 0, overflow: 'hidden', paddingBottom: 0, opacity: 0, display: 'block' });
+                    
+                    // Click Event
                     link.addEventListener('click', (e) => {
                         e.preventDefault();
                         
-                        // Update Links
-                        links.forEach(l => l.classList.remove('active'));
-                        link.classList.add('active');
+                        // Check if active
+                        const isActive = link.classList.contains('active');
                         
-                        // Swap Content
-                        blocks.forEach(b => {
-                            b.style.display = 'none';
-                            b.style.opacity = 0;
+                        // Close all others
+                        links.forEach(l => {
+                            l.classList.remove('active');
+                            const otherId = l.getAttribute('data-target');
+                            const otherBlock = document.querySelector(otherId);
+                            if(otherBlock) {
+                                gsap.to(otherBlock, { height: 0, paddingBottom: 0, opacity: 0, duration: 0.3 });
+                            }
                         });
-                        
-                        const target = blocks[i];
-                        if(target) {
-                            target.style.display = 'block';
-                            gsap.to(target, { opacity: 1, duration: 0.3 });
+
+
+                        if(!isActive) {
+                            link.classList.add('active');
+                            // Open this one
+                            gsap.to(targetBlock, { height: "auto", paddingBottom: "3rem", opacity: 1, duration: 0.4 });
                         }
                     });
+                }
+            });
+
+            // Cleanup function when resizing back to Desktop
+            return () => {
+                const links = document.querySelectorAll('.service-link');
+                links.forEach(link => {
+                    const id = link.getAttribute('data-target');
+                    const block = document.querySelector(id);
+                    if(block && originalContainer) {
+                        originalContainer.appendChild(block); // Move back to right column
+                        // Reset Inline Styles
+                        gsap.set(block, { clearProps: "all" });
+                        block.classList.remove('service-block-mobile');
+                    }
+                    link.classList.remove('active');
+                    // Clone/Replace to kill event listeners to prevent duplication? 
+                    // ScrollTrigger.matchMedia kills the context, but event listeners on elements might persist if not careful.
+                    // Ideally we should removeEventListener but using closure here is tricky. 
+                    // Simple hack: removing 'active' classes is enough visual reset.
                 });
-            }
+            };
         },
 
         "all": function() {

@@ -307,14 +307,37 @@ body {
     .main-header {
         padding: 1rem 1.5rem;
     }
-    .header-center {
-        display: none; /* Simplify: Hide huge nav links */
+    .nav-container {
+        position: relative;
+        justify-content: center; /* Center Logo */
     }
-    .logo-img { height: 36px; }
-    .header-btn {
-        padding: 0.6rem 1.2rem;
-        font-size: 0.9rem;
+    .header-left {
+        margin: 0 auto;
     }
+    
+    .header-center, 
+    .header-right {
+        display: none !important; /* Remove contact us & links */
+    }
+    
+    .mobile-toggle {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 30px;
+        cursor: pointer;
+    }
+    .mobile-toggle span {
+        width: 100%; height: 2px;
+        background-color: var(--primary-blue);
+    }
+    
+    .logo-img { height: 32px; }
+
 
     /* 2. HERO: DISABLE STICKY & COMPLEX LAYOUT */
     .hero-visual {
@@ -322,6 +345,7 @@ body {
         height: 100vh !important; /* Full Screen */
         padding: 0 !important; /* Full bleed */
         display: block;
+        background: black;
     }
     
     .hero-round-container {
@@ -333,10 +357,13 @@ body {
 
     .hero-bg-wrapper {
         height: 100%;
+        width: 100%;
     }
     .hero-img {
+        width: 100%; height: 100%;
         object-fit: cover;
-        object-position: center;
+        /* "Move background photo all the way to the left (Wanna captuire on right side)" */
+        object-position: 80% center; 
     }
 
     .hero-content {
@@ -346,55 +373,73 @@ body {
         width: 100%;
         height: auto;
         padding: 2rem;
-        background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); /* Readability */
-        padding-bottom: 6rem; /* Lift text slightly */
+        padding-bottom: 8rem; /* Lift text to clear bottom UI if any */
+        background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.6) 60%, transparent);
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
     }
     
     .hero-text-group {
         padding: 0;
     }
     
+    /* Ensure visibility */
+    .hero-lines h1, .hero-sub p {
+        transform: none !important; 
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+    
     .hero-lines h1 {
-        font-size: 2.2rem; /* Proportionate size */
-        margin-bottom: 0.5rem;
+        font-size: 2.5rem; 
+        line-height: 1.1;
+        margin-bottom: 1rem;
+        color: white;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.5);
     }
     
     .hero-sub p {
         font-size: 1rem;
-        opacity: 0.9;
-        margin-top: 1rem;
+        color: rgba(255,255,255,0.9);
+        margin-top: 0;
         max-width: 100%;
     }
     
     .hero-actions-container {
-        margin-top: 2rem;
+        margin-top: 1.5rem;
+        opacity: 1 !important;
+        transform: none !important;
     }
 
-    /* 3. PINNED SECTION -> TABBABLE LIST */
+
+    /* 3. PINNED SECTION -> ACCORDION LIST */
     .pinned-services-section {
         flex-direction: column;
         margin-top: 0;
         border-radius: 0;
-        padding-top: 2rem;
-        min-height: 80vh; /* Ensure space for content */
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+        background: #fff;
     }
     
     .service-menu {
+        padding: 0;
+        border: none;
         width: 100%;
-        height: auto !important;
-        position: relative !important;
-        top: auto !important;
-        padding: 1.5rem;
-        border-right: none;
-        border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+    .menu-sticky-wrapper {
+        padding: 0 1.5rem;
     }
     
     .mission-text {
-        font-size: 1.1rem;
-        margin-bottom: 1.5rem;
+        font-size: 1.4rem;
+        line-height: 1.3;
+        margin-bottom: 3rem;
+        color: var(--primary-blue);
     }
 
-    /* Horizontal scrolling menu for tags if needed, or stacked list */
     .service-list {
         display: flex;
         flex-direction: column; 
@@ -402,160 +447,127 @@ body {
     }
     
     .service-link {
-        font-size: 1.1rem;
-        padding: 1rem 0;
-        border-bottom: 1px solid rgba(0,0,0,0.05);
+        font-size: 1.5rem;
+        padding: 1.5rem 1.5rem;
+        border-bottom: 1px solid rgba(0,0,0,0.1);
+        color: #000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
     }
+    
+    /* Accordion Active State */
     .service-link.active {
         color: var(--primary-blue);
-        font-weight: 600;
-        border-color: var(--primary-blue); /* Highlight active */
+        background: var(--surface-light);
     }
     
-    .service-content-column {
+    /* The Content Block moved via JS */
+    .service-block-mobile {
+        padding: 0 1.5rem 3rem 1.5rem;
+        background: var(--surface-light);
+        border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+    .service-block-mobile .service-visual {
         width: 100%;
-        padding: 1.5rem;
-        min-height: 400px;
-    }
-    
-    .service-block {
-        height: auto;
-        padding: 0;
-        border-bottom: none;
-        /* Display handled by JS (Tabs) */
-    }
-    
-    .service-visual {
-        height: 250px;
+        height: 200px;
+        margin-top: 1rem;
         margin-bottom: 1.5rem;
-        border-radius: 12px;
+        border-radius: 8px;
         overflow: hidden;
     }
-    
-    .service-info h3 {
-        font-size: 1.4rem;
-        margin-bottom: 0.8rem;
+    .service-block-mobile img {
+        width: 100%; height: 100%; object-fit: cover;
     }
+    .service-block-mobile h3 {
+        font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--primary-blue);
+    }
+    .service-block-mobile p {
+        font-size: 1rem; line-height: 1.5; color: #444;
+    }
+    
 
-    /* 4. CSR TRACK -> VERTICAL FEED */
+    /* 4. CSR TRACK -> VERTICAL FEED NO GAPS */
     .csr-wrapper {
-        background: #fff; /* Reset to white for vertical reading */
-        color: #000;
-        padding: 3rem 0;
+        background: #fff;
+        padding: 4rem 0 0 0;
     }
     
-    /* Force Vertical Layout & Override GSAP Horizontal logic */
     .horizontal-container {
         width: 100% !important;
         display: flex;
         flex-direction: column;
-        transform: none !important; /* Override GSAP translation */
+        transform: none !important;
         height: auto !important;
-        gap: 4rem; /* Vertical Spacing 2022 > 2024 */
+        gap: 0; /* NO GAPS */
     }
+    
+    /* Intro "Shaping Impact" */
+    .intro-slide {
+        padding: 0 1.5rem 4rem 1.5rem;
+    }
+    .intro-slide h3 { font-size: 3.5rem; color: var(--primary-blue); line-height: 1; margin-bottom: 1.5rem; }
     
     .csr-slide {
         width: 100% !important;
         height: auto !important;
-        min-height: auto;
-        border: none !important;
+        border-bottom: none !important;
         padding: 0 1.5rem;
+        margin-bottom: 4rem; /* Spacing between years */
     }
-
-    /* Fix font sizes */
-    .intro-slide h3 { font-size: 3rem; line-height: 1.1; margin-bottom: 1rem; }
-    .intro-slide p { font-size: 1.1rem; }
     
     .image-slide img {
-        width: 100%;
-        height: 300px;
-        object-fit: cover;
-        border-radius: 12px;
+        height: 350px; /* Taller visual */
+        border-radius: 0; 
+        width: 100vw; /* Full bleed images? User said "without any gaps visual" maybe full width */
+        margin-left: -1.5rem; /* Break out of container */
         margin-bottom: 1rem;
     }
     
-    .slide-caption span {
-        font-family: var(--font-mono);
-        font-size: 0.9rem;
-        color: #666;
-        display: block;
-        margin-bottom: 0.5rem;
+    .slide-caption {
+        padding-top: 0.5rem;
     }
-    .slide-caption h4 {
-        font-size: 1.5rem;
-        font-weight: 500;
-    }
-    
-    .csr-visual-track {
-        clip-path: none !important; 
-        background-color: transparent !important;
-        height: auto !important;
-        width: 100%;
-    }
+    .slide-caption h4 { font-size: 1.3rem; }
 
-
-    /* 5. CAREERS (SECTION 4) - PROPORTIONATE */
+    /* 5. CAREERS (PROPORTIONATE) */
     .careers-visual {
-        height: auto;
         padding: 4rem 1.5rem;
-        background: var(--surface-light);
+        background: #F7F7F0; /* Light bg */
     }
-    
-    .careers-bg {
-        width: 100%;
-        height: 300px;
-        position: relative;
-        transform: none !important;
-        border-radius: 12px; /* Add radius back */
-        overflow: hidden;
-        margin-bottom: 2rem;
-    }
-    .careers-bg img {
-        width: 100%; height: 100%; object-fit: cover;
-    }
-
-    .careers-content {
-        position: relative;
-        top: auto; left: auto;
-        transform: none;
-        width: 100%;
-        text-align: left;
-        padding: 0;
-    }
-    
     .careers-content h2 {
-        font-size: 2.5rem;
-        color: var(--text-dark);
-        margin-bottom: 2rem;
+        font-size: 2rem; /* Reduced from 2.5/big */
+        line-height: 1.2;
+        margin-bottom: 1.5rem;
+    }
+    .careers-bg {
+        height: 250px; /* Slightly smaller height */
     }
 
 
-    /* 6. FOOTER - VISIBILITY FIX */
+    /* 6. FOOTER - BLUE ONLY */
     .visual-footer {
         display: block !important;
-        position: relative !important; /* Must be in flow */
-        background: #0A1128; /* Force Dark Background */
+        position: relative !important; 
+        background: #0A1128 !important; /* Force Dark Navy */
         color: white;
-        z-index: 50;
-        width: 100%;
+        margin-top: 0;
+        padding-top: 4rem;
     }
     
-    /* Ensure content doesn't cover footer */
+    .footer-bg { display: none; } /* Remove any pattern/overlay */
+    
     .content {
         margin-bottom: 0 !important; 
-        background: white; /* Ensure content is opaque */
-        z-index: 20; 
-        position: relative;
+        background: white; 
+        padding-bottom: 0;
     }
+    
+    .spacer-footer { display: none; } /* Kill spacer */
 
-    .footer-inner {
-        padding: 4rem 1.5rem;
+    /* Ensure no white gaps between sections */
+    main.content > section {
+        margin-bottom: 0;
     }
-
-    /* Make sure text is visible on dark bg */
-    .footer-top h2 { color: white; }
-    .col h4 { color: rgba(255,255,255,0.6); }
-    .col a { color: white; }
 }
 
 .service-link.active, .service-link:hover {
