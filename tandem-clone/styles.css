@@ -1,0 +1,273 @@
+:root {
+    --bg-color: #f7f7f0; /* Extracted from console: rgb(247, 247, 240) */
+    --text-color: #1a1a1a;
+    --accent-color: #888;
+    --font-main: 'Inter', 'Helvetica Neue', Arial, sans-serif; /* Mapped to 'Sohne' */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 10;
+    mix-blend-mode: difference; /* Creates contrast over any background */
+    opacity: 0; /* Hidden initially for animation */
+}
+
+.nav-center .logo {
+    font-weight: 700;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.hero-text-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* The Magic Mask */
+.line-mask {
+    overflow: hidden; /* This hides the text while it's translated down */
+    position: relative;
+}
+
+/* Typography - Extracted from Deep Scan */
+h1 {
+    font-size: clamp(2rem, 5vw, 6rem); /* Keeping large for Hero despite report showing small current render */
+    font-weight: 200; /* DNA: Thinner weight */
+    line-height: 1.1; 
+    letter-spacing: normal;
+    transform: translateY(110%);
+    will-change: transform;
+}
+
+h2, .principle-item h3 {
+    font-size: 53.2px; /* DNA: Exact Header Size */
+    font-weight: 500; /* DNA: Medium weight */
+}
+
+p, .description {
+    font-size: 15.2px; /* DNA: Exact Body Size */
+    line-height: 1.4; /* Adjusted for readability */
+    color: rgb(85, 85, 81); /* DNA: Exact Off-Black */
+}
+.image-showcase {
+    position: relative;
+    height: 80vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.parallax-wrapper {
+    position: absolute;
+    top: -20%;
+    left: 0;
+    width: 100%;
+    height: 140%; /* Taller than container for movement */
+    z-index: -1;
+}
+
+.parallax-img {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+.caption-mask p {
+    font-size: 2rem;
+    font-weight: 300;
+    transform: translateY(100%);
+    opacity: 0;
+}
+
+/* Principles */
+.principles {
+    padding: 10rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 15rem; /* Huge gaps for scroll effect */
+}
+
+.principle-item {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: 10%;
+    position: relative;
+    opacity: 0.3;
+    transition: opacity 0.5s;
+}
+
+.principle-item.active {
+    opacity: 1;
+}
+
+.number {
+    display: block;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.principle-item h3 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    font-weight: 400;
+}
+
+/* Timeline Section (Sticky Layout) */
+.timeline-section {
+    display: flex;
+    padding: 5rem 2rem;
+    margin-top: 5rem;
+    position: relative;
+}
+
+.timeline-dates {
+    width: 30%;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 4rem;
+    font-weight: 300;
+    color: #ccc;
+}
+
+.date {
+    transition: color 0.3s, transform 0.3s;
+    cursor: pointer;
+    line-height: 1.2;
+}
+
+.date.active {
+    color: var(--text-color);
+    transform: translateX(20px);
+}
+
+.timeline-content {
+    width: 70%;
+    padding-top: 30vh; /* Start lower down */
+    padding-bottom: 30vh;
+}
+
+.timeline-item {
+    min-height: 60vh; /* Give each item breathing room */
+    max-width: 500px;
+    margin-bottom: 5rem;
+}
+
+.timeline-item h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    font-weight: 400;
+}
+
+/* Marquee Section */
+.marquee-section {
+    padding: 10rem 0;
+    overflow: hidden;
+    background: #111;
+    color: white;
+}
+
+.marquee-track {
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.marquee-content {
+    display: inline-block;
+    font-size: 8vw;
+    font-weight: 300;
+    text-transform: uppercase;
+}
+
+.star {
+    color: var(--accent-color);
+    margin: 0 4rem;
+}
+
+/* Footer Reveal Effect */
+.content {
+    position: relative;
+    z-index: 2; /* Content sits on top of footer */
+    background: var(--bg-color); /* Must have background to hide footer */
+    margin-bottom: 100vh; /* Make space for the sticky footer logic to feel right */
+}
+
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80vh;
+    background-color: #000;
+    color: white;
+    z-index: 1; /* Sits behind content */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.footer-content h2 {
+    font-size: 4rem;
+    margin-bottom: 3rem;
+    font-weight: 300;
+}
+
+.footer-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem;
+    padding: 1rem 2rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    transition: background 0.3s, color 0.3s;
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    background: white;
+    color: black;
+}

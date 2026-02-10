@@ -1,0 +1,384 @@
+:root {
+    /* KATIMAS BRAND COLORS */
+    --primary-blue: #2C388D;
+    --secondary-yellow: #FFD700; /* Standard Gold/Yellow */
+    --white: #FFFFFF;
+    --off-white: #F8F9FA;
+    --text-dark: #1a1a1a;
+    --text-grey: #666;
+    
+    /* Font Settings (Inter matches corporate clean look) */
+    --font-main: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--white);
+    color: var(--text-dark);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+}
+
+/* --- NAVIGATION --- */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem 3rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    /* We use mix-blend-mode to ensure visibility over dark inputs, 
+       but for Katimas Blue branding we might prefer a solid color transition.
+       Keeping it difference for now for that 'Agency' feel. */
+    mix-blend-mode: difference; 
+    color: white;
+    opacity: 0;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 3rem;
+    position: relative;
+}
+
+.hero-text-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.line-mask {
+    overflow: hidden;
+     /* Padding avoids cutting off descenders like 'g' or 'y' */
+    padding-bottom: 0.2em;
+}
+
+h1 {
+    font-size: clamp(3rem, 6vw, 7rem);
+    font-weight: 700; /* Bolder than Tandem for Corporate Confidence */
+    line-height: 1.1;
+    color: var(--primary-blue);
+    transform: translateY(110%);
+    will-change: transform;
+}
+
+.highlight {
+    -webkit-text-stroke: 1px var(--primary-blue);
+    color: transparent; /* Stylish outline effect */
+}
+
+/* CTA Button */
+.hero-cta-container {
+    margin-top: 3rem;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.cta-button {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    border: 1px solid var(--primary-blue);
+    border-radius: 50px;
+    color: var(--primary-blue);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.cta-button:hover {
+    background-color: var(--primary-blue);
+    color: var(--white);
+}
+
+.cta-button .circle {
+    width: 10px;
+    height: 10px;
+    background-color: var(--secondary-yellow);
+    border-radius: 50%;
+    display: block;
+}
+
+.cta-button.blue-mode {
+    background: var(--primary-blue);
+    color: white;
+}
+.cta-button.blue-mode:hover {
+    background: var(--text-dark);
+}
+
+
+/* --- MISSION SECTION (Dark Mode + Parallax) --- */
+.mission-section {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: var(--white);
+    background: #000;
+}
+
+.parallax-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 120%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.6;
+    z-index: 0;
+}
+
+.mission-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(44, 56, 141, 0.8); /* Primary Blue Overlay */
+    z-index: 1;
+}
+
+.mission-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 800px;
+    padding: 2rem;
+}
+
+.phrase-mask, .desc-mask { overflow: hidden; }
+
+.mission-content h2 {
+    font-size: 4rem;
+    margin-bottom: 2rem;
+    color: var(--secondary-yellow);
+    transform: translateY(110%);
+}
+
+.mission-content p {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    transform: translateY(110%);
+}
+
+
+/* --- CSR SECTION (Sticky) --- */
+.csr-section {
+    display: flex;
+    padding: 5rem 3rem;
+    background-color: var(--off-white);
+}
+
+.csr-sticky-header {
+    width: 40%;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-right: 3rem;
+}
+
+.csr-sticky-header h3 {
+    font-size: 3rem;
+    color: var(--primary-blue);
+    margin-bottom: 1rem;
+}
+
+.subhead {
+    font-size: 1.2rem;
+    color: var(--text-grey);
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 2px;
+    background: #ddd;
+    margin-top: 1rem;
+    position: relative;
+}
+.progress-fill {
+    height: 100%;
+    background: var(--secondary-yellow);
+    width: 0%; /* Will animate */
+}
+
+.csr-content-cards {
+    width: 60%;
+    padding-top: 20vh;
+    padding-bottom: 20vh;
+}
+
+.csr-card {
+    background: var(--white);
+    padding: 3rem;
+    margin-bottom: 4rem;
+    border-left: 4px solid var(--primary-blue);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    opacity: 0.3;
+    transform: scale(0.95);
+    transition: all 0.5s ease;
+}
+
+.csr-card.active {
+    opacity: 1;
+    transform: scale(1);
+    border-left: 4px solid var(--secondary-yellow);
+}
+
+.step-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #eee;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.csr-card h4 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--primary-blue);
+}
+
+
+/* --- VALUES SECTION --- */
+.values-section {
+    padding: 6rem 3rem;
+    background: var(--white);
+}
+
+.values-header { margin-bottom: 4rem; text-align: center; }
+.values-header h3 { font-size: 2.5rem; color: var(--primary-blue); }
+
+.values-list {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.value-item {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid #eee;
+    color: var(--text-grey);
+    transition: all 0.3s;
+}
+
+.value-item:hover, .value-item.active {
+    color: var(--primary-blue);
+    padding-left: 1rem;
+}
+
+.value-item h2 { font-size: 3rem; font-weight: 300; }
+.value-item p { font-size: 1.2rem; }
+.value-item .dot { 
+    width: 10px; height: 10px; background: var(--secondary-yellow); 
+    border-radius: 50%; opacity: 0; transition: 0.3s; 
+}
+.value-item.active .dot { opacity: 1; }
+
+.center-cta { text-align: center; margin-top: 4rem; }
+
+.spacer-footer { height: 80vh; }
+
+
+/* --- FOOTER (Reveal) --- */
+.content {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 80vh; /* Matches footer height */
+    background: var(--white);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2); /* Shadow so it looks like it sits on top */
+}
+
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 80vh;
+    background-color: var(--primary-blue);
+    color: var(--white);
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-content {
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 3rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+}
+
+.footer-col h5 {
+    color: var(--secondary-yellow);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+}
+
+.footer-col p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+.magnetic-icon {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--white);
+    text-decoration: none;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    text-align: center;
+    border-radius: 8px;
+    width: fit-content;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    opacity: 0.6;
+    font-size: 0.9rem;
+}

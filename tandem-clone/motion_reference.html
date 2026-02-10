@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tandem Clone - Animation Test</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="nav">
+        <div class="nav-left">
+            <span>Chicago, IL</span>
+            <span id="time">00:00</span>
+        </div>
+        <div class="nav-center">
+            <span class="logo">Tandem</span>
+        </div>
+        <div class="nav-right">
+            <span>Since 1997</span>
+        </div>
+    </nav>
+
+    <main class="content">
+        <!-- HEADER / HERO -->
+        <section class="hero">
+            <div class="hero-text-container">
+                <div class="line-mask">
+                    <h1>Real estate developers,</h1>
+                </div>
+                <div class="line-mask">
+                    <h1>builders and managers</h1>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMAGE PARALLAX SECTION -->
+        <section class="image-showcase">
+            <div class="parallax-wrapper">
+                <div class="parallax-img" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop');"></div>
+            </div>
+            <div class="caption-mask">
+                <p>Building standards that defy expectations.</p>
+            </div>
+        </section>
+
+        <!-- PRINCIPLES (Sticky Headers) -->
+        <section class="principles">
+            <div class="principle-item">
+                <span class="number">01</span>
+                <h3>Grit with Vision</h3>
+                <p>We think big by staying small – nimble, precise and creative.</p>
+            </div>
+            <div class="principle-item">
+                <span class="number">02</span>
+                <h3>Radical Transparency</h3>
+                <p>We share openly with our partners, ensuring alignment and trust from the very beginning.</p>
+            </div>
+            <div class="principle-item">
+                <span class="number">03</span>
+                <h3>Long-Term Alignment</h3>
+                <p>We invest alongside our partners and focus on opportunities that stand the test of time.</p>
+            </div>
+        </section>
+
+        <!-- HISTORY TIMELINE (The Complex Logic) -->
+        <section class="timeline-section">
+            <div class="timeline-dates">
+                <div class="date active" data-target="item-1">1997</div>
+                <div class="date" data-target="item-2">2003</div>
+                <div class="date" data-target="item-3">2008</div>
+                <div class="date" data-target="item-4">2024</div>
+            </div>
+            <div class="timeline-content">
+                <div class="timeline-item" id="item-1">
+                    <h2>The Starting Line</h2>
+                    <p>It began with a simple idea: build better. The foundation was laid in Chicago, focusing on small residential projects that required high attention to detail.</p>
+                </div>
+                <div class="timeline-item" id="item-2">
+                    <h2>An Airport Conversation</h2>
+                    <p>A chance meeting at O'Hare led to our first major comprehensive development deal, shifting our trajectory forever.</p>
+                </div>
+                <div class="timeline-item" id="item-3">
+                    <h2>Resilience</h2>
+                    <p>While the market crashed, we pivoted. We focused on property management and finishing stalled projects for banks.</p>
+                </div>
+                <div class="timeline-item" id="item-4">
+                    <h2>Tampa, Here We Come</h2>
+                    <p>Expanding our footprint to Florida, bringing our midwest work ethic to the sunshine state.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INFINITE MARQUEE -->
+        <section class="marquee-section">
+            <div class="marquee-track">
+                <div class="marquee-content">
+                    <span>Real Estate Developers</span>
+                    <span class="star">*</span>
+                    <span>Builders</span>
+                    <span class="star">*</span>
+                    <span>Managers</span>
+                    <span class="star">*</span>
+                    <span>Real Estate Developers</span>
+                    <span class="star">*</span>
+                    <span>Builders</span>
+                    <span class="star">*</span>
+                    <span>Managers</span>
+                    <span class="star">*</span>
+                </div>
+            </div>
+        </section>
+        
+        <div class="spacer"></div>
+    </main>
+
+    <!-- FOOTER REVEAL -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h2>Let's build something together.</h2>
+            <div class="footer-links">
+                <a href="#" class="magnetic">Email Us</a>
+                <a href="#" class="magnetic">Instagram</a>
+                <a href="#" class="magnetic">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- Lenis for Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1/bundled/lenis.min.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,612 @@
+@font-face {
+    font-family: 'Sohne';
+    src: url('../sohne-font/sohne-font-family/TestSohne-Buch-BF663d89cd32e6a.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Sohne';
+    src: url('../sohne-font/sohne-font-family/TestSohne-Halbfett-BF663d89cd2d67b.otf') format('opentype');
+    font-weight: 600;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Sohne';
+    src: url('../sohne-font/sohne-font-family/TestSohne-Dreiviertelfett-BF663d89ccc5f66.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Sohne Mono';
+    src: url('../sohne-font/sohne-font-family/TestSohneMono-Buch-BF663d89cbcec64.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+:root {
+    /* LUXURY PALETTE UPDATE */
+    /* Dark Navy for Primary - Deeper, richer than standard blue */
+    --primary-blue: #0A1128; 
+    
+    /* Acid/Volt Yellow - Sharper contrast than standard gold */
+    --secondary-yellow: #D4FC04; 
+    
+    /* Tandem-style "Off-Black" surfaces */
+    --surface-dark: #050505;
+    --surface-light: #F7F7F0;
+    
+    --text-light: #ffffff;
+    --text-dark: #1a1a1a;
+    
+    --font-main: 'Sohne', sans-serif;
+    --font-mono: 'Sohne Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+    font-family: var(--font-main); 
+    /* background: var(--surface-light); Removed to allow footer visibility */
+    color: var(--text-dark); 
+    overflow-x: hidden; 
+}
+
+/* Mono Utilities */
+.mono-font { 
+    font-family: var(--font-mono); 
+    letter-spacing: -0.05em; 
+    font-size: 0.8rem !important; 
+    text-transform: uppercase;
+}
+
+/* --- HEADER (New Structure) --- */
+.main-header {
+    width: 100%;
+    padding: 1.5rem 3rem;
+    background: white;
+    position: relative;
+    z-index: 200;
+}
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo-img { height: 48px; display: block; }
+
+.header-center {
+    display: flex; gap: 3rem;
+}
+.nav-link {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 1rem;
+    font-weight: 500;
+}
+.header-btn {
+    padding: 0.8rem 1.8rem;
+    font-size: 1rem;
+    background: #2C388D; /* Dark Blue from visual */
+    color: white;
+}
+.header-btn:hover {
+    background: var(--primary-blue);
+}
+
+
+/* --- MAIN CONTENT WRAPPER --- */
+.content {
+    position: relative;
+    z-index: 10;
+    background: var(--surface-light); 
+    margin-bottom: 75vh; /* Increased reveal space */
+    box-shadow: 0 50px 50px rgba(0,0,0,0.5); 
+}
+
+/* --- HERO (Immersive Container) --- */
+.hero-visual {
+    width: 100%;
+    height: 100vh; /* Fixed viewport height */
+    padding: 0 3rem 3rem 3rem; 
+    position: sticky; /* NATIVE STICKY - Smooth, no JS needed */
+    top: 0;
+    z-index: 1; /* Lower than next section */
+    display: flex; align-items: center; 
+    background: var(--surface-light);
+}
+
+.hero-round-container {
+    height: 85vh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    border-radius: 40px; 
+    background: #000;
+    will-change: transform, filter; /* Core optimization */
+}
+
+.hero-bg-wrapper {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 0;
+}
+
+.hero-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transform: none; /* Removed initial scale for now */
+    opacity: 1; 
+}
+
+/* Gradient embedded in image, overlay probably not needed or lighter */
+.hero-overlay {
+    /* position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(to bottom, rgba(10,17,40,0.3), rgba(0,0,0,0.8)); */
+    display: none;
+}
+
+.hero-content {
+    position: absolute; 
+    top: 0; 
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    padding: 7rem; /* Internal padding matches positioning */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Center vertically or adjust as needed */
+    align-items: flex-start;
+}
+
+.hero-text-group {
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem; /* Consistent spacing preventing collision */
+}
+
+.line-mask { overflow: hidden; }
+.hero-lines h1 {
+    font-size: clamp(3rem, 4.5vw, 6rem);
+    line-height: 1.1;
+    font-weight: 600;
+    transform: translateY(110%);
+    color: white;
+    letter-spacing: -0.02em;
+}
+
+.text-light-blue {
+    color: #A0C4E3; /* Light blue from visual */
+    font-weight: 400;
+}
+
+/* Subtext moved */
+.hero-sub {
+    position: relative; /* Restored to flow */
+    top: auto; left: auto;
+    max-width: 600px;
+    z-index: 10;
+    pointer-events: none;
+    margin-top: 1rem;
+}
+.hero-sub p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.9);
+    transform: translateY(110%);
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.hero-actions-container {
+    position: relative; /* Restored to flow */
+    bottom: auto; left: auto;
+    z-index: 20;
+    margin-top: 2rem;
+    opacity: 0; /* JS animates this */
+    transform: translateY(20px);
+}
+.hero-btn {
+    background: white;
+    color: var(--primary-blue);
+    font-weight: 600;
+    padding: 1rem 2.5rem;
+    border-radius: 8px; /* Slightly squarer than pill */
+    display: inline-block;
+}
+.hero-btn:hover {
+    background: #f0f0f0;
+    color: black;
+}
+
+    max-width: 500px;
+    margin-left: auto; margin-right: auto;
+}
+.hero-sub p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.8);
+    transform: translateY(110%);
+    line-height: 1.6;
+}
+.hero-actions {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+
+.scroll-indicator {
+    position: absolute; bottom: 3rem; left: 3rem;
+    display: flex; align-items: center; gap: 1rem;
+    font-size: 0.8rem; text-transform: uppercase;
+}
+.scroll-indicator .line { width: 50px; height: 1px; background: white; }
+
+
+/* --- PINNED SERVICES SECTION (Refined Layout) --- */
+.pinned-services-section {
+    position: relative;
+    display: flex;
+    background: #fff;
+    color: var(--text-dark);
+    z-index: 10; 
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+    margin-top: -10vh; /* Increased overlap to close gap */
+    padding-top: 5vh; /* Compensate padding */
+    box-shadow: 0 -20px 60px rgba(0,0,0,0.1); 
+}
+
+.service-menu {
+    width: 35%;
+    padding: 6rem 3rem;
+    height: 100vh; /* Full height to allow sticky behavior inside */
+    position: sticky; /* Native sticky or handled by GSAP Pin */
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(0,0,0,0.1);
+    background: #fff; /* Ensure opacity */
+    z-index: 10;
+}
+
+.sections-label {
+    color: #999;
+    margin-bottom: 2rem;
+}
+
+.mission-text {
+    font-size: 1.5rem;
+    line-height: 1.4;
+    font-weight: 500;
+    margin-bottom: 4rem;
+    max-width: 300px;
+}
+
+.service-list {
+    list-style: none;
+    margin-top: auto;
+}
+
+.service-link {
+    font-size: 1.25rem;
+    padding: 1rem 0;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    color: #999;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+.service-link:last-child { border-bottom: 1px solid rgba(0,0,0,0.1); }
+
+.service-link.active, .service-link:hover {
+    color: var(--primary-blue);
+    padding-left: 1rem;
+    font-weight: 600;
+}
+.service-link.active::before {
+    content: '→'; margin-right: 10px; color: var(--secondary-yellow);
+}
+
+.service-content-column {
+    width: 65%;
+    background: #f7f7f0;
+}
+
+.service-block {
+    height: 100vh; /* Each service is full screen height */
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.service-visual {
+    width: 100%;
+    height: 60%;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    background: #ddd;
+}
+.service-visual img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 1s ease;
+}
+/* Removed simple hover, replaced with scroll parallax */
+/* .service-block:hover .service-visual img { transform: scale(1.05); } */
+
+.service-info h3 {
+    font-size: 3.5rem; /* Increased for impact */
+    color: var(--primary-blue);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+}
+.service-info p {
+    font-size: 1.25rem;
+    color: #555;
+    max-width: 450px;
+    line-height: 1.6;
+}
+
+/* --- CSR WRAPPER --- */
+.csr-wrapper {
+    position: relative;
+    z-index: 20;
+    background: #fff; /* Key Fix: White background for seamless transition */
+}
+
+/* --- CSR TRACK (Horizontal Scroll) --- */
+.csr-visual-track {
+    height: 100vh;
+    background: #000; 
+    overflow: hidden; 
+    display: flex;
+    position: relative;
+    width: 100%;
+} 
+    display: flex;
+    position: relative;
+    /* Removed the blue tint background */
+}
+
+/* Floating Header - REMOVED, integrated into slide flow */
+.track-header { display: none; }
+
+.intro-kicker {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.track-headline-inline {
+    font-size: 1rem; 
+    text-transform: uppercase; 
+    letter-spacing: 0.1em; 
+    font-weight: 500;
+    color: var(--secondary-yellow);
+    margin-top: 0.5rem;
+}
+.track-status-inline {
+    display: block; 
+    font-size: 0.75rem; 
+    color: white; 
+    font-family: var(--font-mono); 
+    opacity: 0.8;
+}
+
+.horizontal-container {
+    display: flex;
+    height: 100%;
+    width: max-content; /* Auto adjust to content width (approx 290vw) */
+    will-change: transform;
+}
+
+.csr-slide {
+    width: 25vw;
+    height: 100%;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    border-right: 1px solid rgba(255,255,255,0.05); /* very subtle dividers */
+}
+
+.intro-slide { 
+    width: 40vw; 
+    padding: 0 5rem;
+    background: var(--primary-blue); /* Deep Navy only for the intro card */
+    color: white;
+}
+.intro-slide h3 { 
+    font-size: 5rem; 
+    line-height: 0.9; 
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
+}
+.intro-slide p { font-size: 1.25rem; margin-top: 2rem; opacity: 0.7; max-width: 400px; line-height: 1.5;}
+
+.image-slide {
+    width: 70vw; /* Slightly narrower to show next slide teasing */
+    position: relative;
+    overflow: hidden;
+    background: #050505;
+}
+.image-slide img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.6) grayscale(20%); /* Moodier images */
+    transition: filter 0.5s ease;
+}
+.image-slide:hover img { filter: brightness(0.8) grayscale(0%); }
+
+.slide-caption {
+    position: absolute; bottom: 4rem; left: 4rem;
+    color: white; z-index: 2;
+}
+.slide-caption span { 
+    display: block; 
+    font-size: 0.85rem; 
+    color: var(--secondary-yellow); 
+    margin-bottom: 0.8rem;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+}
+.slide-caption h4 { font-size: 3.5rem; font-weight: 300; letter-spacing: -0.02em; line-height: 1; }
+
+.outro-slide {
+    width: 40vw;
+    background: #111;
+    display: flex; align-items: center; justify-content: center;
+}
+.big-link { 
+    color: white; font-size: 1.5rem; text-decoration: none; 
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 1.5rem 3rem; 
+    border-radius: 4px; /* Sharp corners */
+    display: flex; gap: 1rem; align-items: center;
+    transition: all 0.3s ease;
+}
+.big-link:hover { background: white; color: black; border-color: white; }
+}
+.big-link:hover { background: white; color: black; }
+
+
+/* --- CAREERS VISUAL --- */
+.careers-visual {
+    position: relative; 
+    height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+    margin-top: -1px; /* Stitch to CSR */
+    z-index: 30; /* Above CSR */
+    background: #000;
+}
+.careers-bg {
+    position: absolute; top:0; left:0; width:100%; height:100%;
+    z-index: 0;
+    /* Initial state for Expand transition */
+    transform: scale(0.85); 
+    border-radius: 40px;
+    overflow: hidden;
+    will-change: transform, border-radius;
+}
+.careers-bg img { width: 100%; height: 100%; object-fit: cover; }
+
+.careers-content { position: relative; z-index: 2; }
+.careers-content h2 { font-size: 5rem; line-height: 1; margin-bottom: 3rem; text-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+
+.solid-btn {
+    background: var(--primary-blue); color: white;
+    padding: 1.5rem 3rem; border-radius: 50px; text-decoration: none;
+    font-size: 1.2rem; display: inline-block;
+}
+.solid-btn:hover { background: var(--secondary-yellow); color: black; }
+
+.hero-btn {
+    background: white;
+    color: var(--primary-blue);
+    font-weight: 600;
+}
+.hero-btn:hover {
+    background: var(--secondary-yellow);
+    color: black;
+}
+.spacer-footer { display: none; }
+
+/* --- FOOTER (Reveal) --- */
+.visual-footer {
+    position: fixed; bottom: 0; left: 0; width: 100%; height: 75vh; /* Increased height */
+    background: #0A1128; 
+    color: white; 
+    z-index: 1; 
+    display: flex; align-items: flex-end; /* Align bottom to prevent cut-off */
+    padding-bottom: 3rem; /* Spacing from bottom edge */
+    justify-content: center;
+}
+.footer-inner { width: 100%; max-width: 1400px; padding: 0 3rem; }
+
+.footer-top {
+    padding-top: 4rem; /* Additional space from top edge */
+}
+.footer-top h2 { 
+    font-size: 4rem; 
+    margin-bottom: 4rem; 
+    color: white; 
+}
+.footer-logo {
+    height: 60px;
+    margin-bottom: 2rem;
+    filter: brightness(0) invert(1); /* Turns blue logo to white */
+    opacity: 0.9;
+}
+
+.footer-cols { display: flex; justify-content: space-between; margin-bottom: 4rem; }
+.footer-cols h4 { color: var(--secondary-yellow); margin-bottom: 1rem; font-size: 0.9rem; text-transform: uppercase; }
+
+.footer-cols p { color: #ccc; margin-bottom: 0.5rem; line-height: 1.5; }
+
+/* General Footer Links */
+.footer-cols a { color: #ccc; text-decoration: none; transition: color 0.3s ease; }
+.footer-cols a:hover { color: white; }
+
+/* Fix Social Links Stacking - Override block behavior if any */
+.col.social { display: flex; align-items: flex-end; gap: 0.5rem; }
+.social-link { 
+    display: inline-block !important; 
+    font-family: var(--font-mono); 
+    font-size: 1.1rem;
+    text-decoration: none;
+}
+.sep { color: #555; }
+
+.link-yellow { 
+    color: white !important; 
+    text-decoration: none; 
+    border-bottom: 1px solid rgba(255,255,255,0.3); 
+    padding-bottom: 5px; 
+    display: inline-block !important;
+    margin-top: 0.5rem;
+}
+.link-yellow:hover { color: var(--secondary-yellow) !important; border-color: var(--secondary-yellow); }
+
+.footer-base { 
+    display: flex; justify-content: space-between; 
+    opacity: 0.5; 
+    border-top: 1px solid rgba(255,255,255,0.1); /* Ligher border */
+    padding-top: 2rem; 
+    font-size: 0.9rem;
+}
+
+/* --- RESPONSIVE / MOBILE (Make it Complete) --- */
+@media (max-width: 768px) {
+    /* 1. Reset Typography sizes */
+    .hero-lines h1 { font-size: 3.5rem; }
+    .hero-sub p { font-size: 1rem; padding: 0 1rem; }
+    
+    /* 2. Stack Grid Interaction */
+    .pillars-grid { grid-template-columns: 1fr; }
+    .pillar-img-container { height: 40vh; }
+    
+    /* 3. Disable Horizontal Scroll on Mobile (Better UX) */
+    .csr-visual-track { 
+        height: auto; 
+        flex-direction: column; 
+    }
+    .horizontal-container {
+        width: 100%;
+        flex-direction: column;
+        height: auto;
+    }
+    .csr-slide {
+        width: 100%;
+        height: 60vh;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .image-slide { height: 60vh; }
+    
+    /* 4. Adjust Footer */
+    .footer-cols { flex-direction: column; gap: 2rem; }
+}
